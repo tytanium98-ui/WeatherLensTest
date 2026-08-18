@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WeatherLens: learn meteorology by exploring current weather.">
+  <title>WeatherLens — Interactive Atmosphere Explorer</title>
+
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">INTERACTIVE METEOROLOGY</p>
+      <h1>WeatherLens</h1>
+      <p class="tagline">See it. Click it. Understand it. Know why it matters.</p>
+    </div>
+    <div class="header-status">
+      <span id="dataStatus" class="status status-warn">Checking live data…</span>
+      <span id="validTime" class="status">Valid time unavailable</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-column">
+      <div class="toolbar card">
+        <div class="control-block">
+          <label>Atmospheric level</label>
+          <div id="levelTabs" class="tabs" aria-label="Atmospheric level">
+            <button class="tab active" data-level="SFC">SFC</button>
+            <button class="tab" data-level="850">850 mb</button>
+            <button class="tab" data-level="700">700 mb</button>
+            <button class="tab" data-level="500">500 mb</button>
+            <button class="tab" data-level="300">300 mb</button>
+          </div>
+        </div>
+
+        <div id="timeControls" class="control-block">
+          <div class="time-row">
+            <label for="forecastHour">Forecast hour: <strong id="fhLabel">F000</strong></label>
+            <button id="playButton" class="secondary-button" type="button">▶ Play</button>
+          </div>
+          <input id="forecastHour" type="range" min="0" max="8" step="1" value="0" aria-label="Forecast hour">
+          <div id="timeTicks" class="time-ticks"></div>
+        </div>
+
+        <div class="control-row">
+          <label class="check"><input id="labelsToggle" type="checkbox" checked> Labels</label>
+          <label class="check"><input id="windToggle" type="checkbox" checked> Wind vectors</label>
+          <label class="check"><input id="learnToggle" type="checkbox" checked> Learn mode</label>
+        </div>
+      </div>
+
+      <div class="map-wrap card">
+        <div class="map-topline">
+          <div>
+            <h2 id="mapTitle">Surface Analysis</h2>
+            <p id="mapDescription">Current WPC fronts/highs/lows with sea-level pressure when GFS data are available.</p>
+          </div>
+          <span id="modeBadge" class="badge">SFC</span>
+        </div>
+        <div id="map" role="application" aria-label="Interactive weather map"></div>
+        <div class="map-footer">
+          <span>Tip: click a weather feature to learn about it.</span>
+          <span>Click anywhere on the map for local NWS weather.</span>
+        </div>
+      </div>
+
+      <div id="demoNotice" class="notice hidden">
+        WeatherLens is showing a fixed educational synoptic case so the interactive meteorological features are always available.
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="card learning-card" aria-live="polite">
+        <p class="eyebrow">SELECTED FEATURE</p>
+        <h2 id="featureTitle">Surface Weather</h2>
+        <p id="featureSummary">Click a front, pressure center, contour, wind vector, or upper-air feature.</p>
+
+        <div class="learn-grid">
+          <div class="learn-section">
+            <h3>What am I looking at?</h3>
+            <p id="whatText">This view combines features near the ground that help describe the current weather pattern.</p>
+          </div>
+          <div class="learn-section">
+            <h3>Why does it matter?</h3>
+            <p id="whyText">Surface pressure systems and boundaries organize winds, temperature changes, clouds, and precipitation.</p>
+          </div>
+          <div class="learn-section impact">
+            <h3>What might I notice?</h3>
+            <p id="impactText">Select a feature to connect the chart to weather you could experience.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHAT IT MEANS FOR YOU</p>
+            <h2 id="locationName">Choose a location</h2>
+          </div>
+          <button id="locateButton" class="primary-button" type="button">Use my location</button>
+        </div>
+        <p class="muted">You can also click anywhere on the map.</p>
+
+        <div id="localWeather" class="weather-empty">
+          Current NWS conditions, forecast, and alerts will appear here.
+        </div>
+      </section>
+
+      <section class="card">
+        <p class="eyebrow">BIG PICTURE</p>
+        <h2>Connect the layers</h2>
+        <p id="bigPicture">
+          Start at the surface, then move upward. Weather near the ground is connected to temperature and moisture transport at 850/700 mb, steering flow at 500 mb, and the jet at 300 mb.
+        </p>
+      </section>
+
+      <section class="source-card">
+        <strong>Data:</strong> NWS API, WPC coded surface analysis, NCEP GFS/NOMADS.
+        <span id="sourceDetail"></span>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    Educational prototype. Always use official NWS products for weather decisions.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
